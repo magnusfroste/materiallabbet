@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Materiallabbet – utveckling av produkter och material, kemi åk 7–9</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-03">
+<meta name="description" content="Utveckling av produkter och material, kemi åk 7–9: välj material efter produktens krav – lätt, stark, tål värme, leder el, tål vatten, isolerar – och se hur materialprovet klarar kraven. Frågorna läses upp med förinspelad röst.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Materiallabbet</h1>
+    <p class="starttext">Du är materialutvecklare. Varje uppdrag är en produkt med krav: den ska vara lätt, stark, tåla värme, leda el eller stå emot vatten. Tryck på ett material på hyllan och se hur materialprovet klarar kraven. Tryck sedan på Välj. Ett fel kostar inget: du får en ledtråd, och efter två försök pulserar rätt material.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 7–9, kemi. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, kemi åk 7–9:</strong> ”Utveckling av produkter och material, till exempel läkemedel, funktionskläder och batterier.” (KE.7-9.1.7)</p>
+      <p>Appen tränar den punkten i tre nivåer med fem uppdrag i varje. Nivå 1 har ett krav per produkt, nivå 2 två krav och nivå 3 tre krav, där miljö och återvinning vägs in i förklaringen. Elva materialegenskaper jämförs: lätt, stark, tål värme, leder el, isolerar, tål vatten, tål nötning, genomskinlig, energi per kilo och pris. Varje uppdrag har exakt ett material på hyllan som klarar alla krav, och förklaringen säger varför de andra inte gör det.</p>
+      <p>Alla bilder ritas i koden – inga foton, inga figurer från andra. Frågorna läses upp med förinspelad röst och står också skrivna, så appen fungerar med ljudet avstängt. Inga konton, ingen reklam, inga länkar ut och inga uppgifter om barn.</p>
+      <p class="kalla">Källor: Nationalencyklopedin (ne.se) för materialens egenskaper, Energimyndigheten för batterier och återvinning.</p>
+    </div>
+    <p class="version">Version 1 · uppdaterad 2026-12-03</p>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Ett krav i taget</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <div id="uppdrag">
+    <h2 id="produkt"></h2>
+    <div id="kravRad"></div>
+  </div>
+  <p id="fragText" aria-live="polite"></p>
+  <div id="scen">
+    <canvas id="duk" role="img" aria-label="Ett materialprov med den valda materialens yta och en tecknad produkt"></canvas>
+    <div id="kotte" aria-hidden="true"></div>
+  </div>
+  <div id="matare" aria-live="polite"></div>
+  <div id="hylla" role="group" aria-label="Material på hyllan"></div>
+  <div id="valjRad">
+    <button id="valj" type="button" disabled>Välj</button>
+  </div>
+  <p id="svarText" aria-live="polite"></p>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <p id="rutaSiffra"></p>
+    <button id="rutaKnapp" type="button" aria-label="Fortsätt">▶</button>
+  </div>
+</div>
+
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
