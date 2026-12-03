@@ -21,6 +21,7 @@
     }
   }
   window.__rostStopp = stopp;
+  window.__rostSpelar = function () { return inne; };
   window.__rostFinns = function (text) { return !!(text && ROST[text.trim()]); };
 
   window.__rost = function (text, nu) {

@@ -17,6 +17,16 @@ function skicka(ev, extra) {
   if (window.skolappar && window.skolappar.event) window.skolappar.event(ev, extra);
 }
 
+/* Förklaringarna är långa (upp till ~150 tecken) och spelas som mp3: vänta in
+   rösten i stället för att bytsa efter två sekunder. Uppskatting per tecken
+   om filens längd ännu inte är läst. */
+function lasTid(text) {
+  let ms = 58 * text.length;
+  const a = window.__rostSpelar && window.__rostSpelar();
+  if (a && isFinite(a.duration) && a.duration > 0) ms = a.duration * 1000;
+  return Math.min(12000, Math.max(2400, ms + 500));
+}
+
 /* ---------- Kotten (samma figur som i hela familjen) ---------- */
 function kotten(uttryck) {
   const mun = {
@@ -390,7 +400,7 @@ function valj() {
     $('#valj').disabled = true;
     visaPrickar();
     layout();
-    setTimeout(function () { if (S.klar) stegaVidare(); }, 2600);
+    setTimeout(function () { if (S.klar) stegaVidare(); }, lasTid(u.bra));
     return;
   }
   S.fel += 1;
@@ -412,7 +422,7 @@ function valj() {
   });
   visaPrickar();
   layout();
-  setTimeout(function () { if (S.klar) stegaVidare(); }, 3000);
+  setTimeout(function () { if (S.klar) stegaVidare(); }, lasTid(u.fel2));
 }
 
 function stegaVidare() {
