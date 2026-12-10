@@ -78,12 +78,14 @@ console.log('meningar med frågetecken som talas:', unikaTalade.filter((s) => s.
 if (unikaTalade.filter((s) => s.includes('?')).length !== 15) fel.push('frågorna talas inte (väntat 15)');
 
 /* ingen talsyntes någonstans */
+/* canonical, og:url och delningsbild (appens egen adress och katalogens bild) och länken till katalogsidan är metadata och länkar, inget som laddas */
+const DELNING = /(href|content)="https:\/\/(materiallabbet|www)\.skolappar\.org\/[^"]*"/g;
 const publik = fs.readdirSync(path.join(__dirname, 'public')).filter((f) => /\.(js|html|css)$/.test(f));
 publik.forEach((f) => {
   const txt = fs.readFileSync(path.join(__dirname, 'public', f), 'utf8');
   if (/speechSynthesis/.test(txt)) fel.push(`${f} innehåller speechSynthesis`);
-  if (/https?:\/\/(?!www\.skolappar\.org)/.test(txt.replace(/\/\*[\s\S]*?\*\//g, ''))) {
-    const fran = txt.match(/https?:\/\/[^\s"'`)]+/g) || [];
+  if (/https?:\/\/(?!www\.skolappar\.org)/.test(txt.replace(DELNING, '').replace(/\/\*[\s\S]*?\*\//g, ''))) {
+    const fran = txt.replace(DELNING, '').match(/https?:\/\/[^\s"'`)]+/g) || [];
     fran.forEach((u) => { if (!u.startsWith('https://www.skolappar.org')) fel.push(`${f}: tredjepartsadress ${u}`); });
   }
 });
