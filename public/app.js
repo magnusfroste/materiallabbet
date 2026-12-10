@@ -17,14 +17,12 @@ function skicka(ev, extra) {
   if (window.skolappar && window.skolappar.event) window.skolappar.event(ev, extra);
 }
 
-/* Förklaringarna är långa (upp till ~150 tecken) och spelas som mp3: vänta in
-   rösten i stället för att bytsa efter två sekunder. Uppskatting per tecken
-   om filens längd ännu inte är läst. */
-function lasTid(text) {
-  let ms = 58 * text.length;
-  const a = window.__rostSpelar && window.__rostSpelar();
-  if (a && isFinite(a.duration) && a.duration > 0) ms = a.duration * 1000;
-  return Math.min(12000, Math.max(2400, ms + 500));
+/* Nästa: förklaringarna är långa, så rösten får läsa klart tills eleven trycker.
+   Ingen klocka går vidare. */
+function visaNasta() {
+  $('#nastarad').hidden = false;
+  layout();
+  $('#nasta').scrollIntoView({ block: 'nearest' });
 }
 
 /* ---------- Kotten (samma figur som i hela familjen) ---------- */
@@ -352,6 +350,7 @@ function valjMaterial(id) {
 function startaBild(tyst) {
   const u = uppgift();
   S.fel = 0; S.klar = false; S.vald = null;
+  $('#nastarad').hidden = true;
   $('#produkt').textContent = 'Uppdrag: ' + u.produkt;
   $('#fragText').textContent = u.fraga;
   $('#svarText').textContent = '';
@@ -400,7 +399,7 @@ function valj() {
     $('#valj').disabled = true;
     visaPrickar();
     layout();
-    setTimeout(function () { if (S.klar) stegaVidare(); }, lasTid(u.bra));
+    visaNasta();
     return;
   }
   S.fel += 1;
@@ -422,10 +421,12 @@ function valj() {
   });
   visaPrickar();
   layout();
-  setTimeout(function () { if (S.klar) stegaVidare(); }, lasTid(u.fel2));
+  visaNasta();
 }
 
 function stegaVidare() {
+  if (!S.klar || $('#spel').hidden) return;
+  $('#nastarad').hidden = true;
   S.i += 1;
   if (S.i >= niva().uppgifter.length) return klartNiva();
   startaBild();
@@ -457,6 +458,7 @@ function init() {
   $('#startkotte').innerHTML = kotten('glad');
   $('#spela').addEventListener('click', starta);
   $('#valj').addEventListener('click', valj);
+  $('#nasta').addEventListener('click', stegaVidare);
   $('#ljud').addEventListener('click', function () {
     S.ljud = !S.ljud;
     this.textContent = S.ljud ? '🔊' : '🔇';
